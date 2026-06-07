@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesignTaste 示例 — 设计品味对比</title>
+  <style>
+    :root {
+      /* DesignTaste 推荐配色 — OKLCH 色彩空间 */
+      --bg: oklch(0.985 0.003 70);
+      --surface: oklch(0.97 0.005 70);
+      --elevated: oklch(0.95 0.006 70);
+      --border: oklch(0.88 0.008 70);
+      --text-primary: oklch(0.15 0.008 70);
+      --text-secondary: oklch(0.55 0.01 70);
+      --accent: oklch(0.55 0.15 250);
+      --accent-soft: oklch(0.7 0.08 250);
+
+      /* 间距系统 — 4px 基准 */
+      --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+      --space-4: 16px; --space-5: 24px; --space-6: 32px;
+      --space-7: 40px; --space-8: 48px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'HarmonyOS Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    header {
+      text-align: center;
+      padding: var(--space-8) 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      margin-top: var(--space-6);
+    }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: var(--space-6);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .card.bad h2 { border-color: #fca5a5; color: #dc2626; }
+    .card.good h2 { border-color: #86efac; color: #16a34a; }
+
+    /* ❌ 反面示例 — AI味设计 */
+    .bad-card-example {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 16px;
+      padding: var(--space-5);
+      color: white;
+      margin-bottom: var(--space-4);
+    }
+
+    .bad-card-example h3 {
+      font-family: Inter, Arial, sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: var(--space-3);
+      text-align: center;
+    }
+
+    .bad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .bad-grid-item {
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: var(--space-4) var(--space-3);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .bad-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 12px;
+      margin: 0 auto var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .bad-grid-item p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-family: Inter, sans-serif;
+    }
+
+    /* ✅ 正面示例 — 设计品味增强 */
+    .good-card-example {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-5);
+      margin-bottom: var(--space-4);
+    }
+
+    .good-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-5);
+    }
+
+    .good-header h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .good-nav {
+      display: flex;
+      gap: var(--space-4);
+      list-style: none;
+    }
+
+    .good-nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .good-nav a:hover {
+      color: var(--accent);
+    }
+
+    .good-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-5);
+    }
+
+    .good-feature {
+      padding: var(--space-3);
+    }
+
+    .good-feature h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+
+    .good-feature p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .tag.bad { background: #fecaca; color: #dc2626; }
+    .tag.good { background: #bbf7d0; color: #16a34a; }
+
+    .rule-list {
+      list-style: none;
+      margin-top: var(--space-4);
+    }
+
+    .rule-list li {
+      padding: var(--space-2) 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rule-list li:last-child { border-bottom: none; }
+
+    .rule-list li::before {
+      content: '✗ ';
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    .rule-list.good li::before {
+      content: '✓ ';
+      color: #16a34a;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      text-align: center;
+      padding: var(--space-8) 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 DesignTaste</h1>
+      <p class="subtitle">AI Agent 界面设计品味增强工具集 — 看对比，知好坏</p>
+    </header>
+
+    <div class="comparison-grid">
+      <!-- ❌ 反面示例 -->
+      <div class="card bad">
+        <h2>❌ AI味设计 (Anti-Pattern)</h2>
+
+        <div class="bad-card-example">
+          <h3>🚀 智能平台</h3>
+          <div class="bad-grid">
+            <div class="bad-grid-item">
+              <div class="bad-icon">⚡</div>
+              <p>智能加速</p>
+            </div>
+            <div class="bad-grid-item">
+              <div class="bad-icon">🔒</div>
+              <p>安全防护</p>
+            </div>
+            <div class="bad-grid-item">
+              <div class="bad-icon">📊</div>
+              <p>数据分析</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="rule-list">
+          <li>紫蓝渐变背景 — AI味标志</li>
+          <li>圆角矩形图标卡片 — 模板化布局</li>
+          <li>Inter 英文字体 + 英文文案</li>
+          <li>半透明毛玻璃效果堆砌</li>
+          <li>内容空洞（"智能平台"无信息）</li>
+          <li>无间距系统，拥挤杂乱</li>
+          <li>无中文回退字体</li>
+        </ul>
+      </div>
+
+      <!-- ✅ 正面示例 -->
+      <div class="card good">
+        <h2>✅ DesignTaste 增强</h2>
+
+        <div class="good-card-example">
+          <div class="good-header">
+            <h3>产品名称</h3>
+            <ul class="good-nav">
+              <li><a href="#">功能</a></li>
+              <li><a href="#">价格</a></li>
+              <li><a href="#">文档</a></li>
+            </ul>
+          </div>
+
+          <div class="good-features">
+            <div class="good-feature">
+              <h4>高性能计算</h4>
+              <p>基于最新的分布式架构，毫秒级响应，支持弹性扩缩容，满足业务高峰需求。</p>
+            </div>
+            <div class="good-feature">
+              <h4>企业级安全</h4>
+              <p>端到端加密传输，符合等保三级要求，提供完整的审计日志和权限管理体系。</p>
+            </div>
+            <div class="good-feature">
+              <h4>智能分析</h4>
+              <p>AI 驱动的实时数据分析引擎，支持自定义看板、自动异常检测与预警推送。</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="rule-list good">
+          <li>清晰的信息层级 — 从标题到正文一目了然</li>
+          <li>真实中文内容 — 每个功能点都有实质描述</li>
+          <li>留白呼吸感 — 4px 基准间距系统</li>
+          <li>中文字体优先 — HarmonyOS Sans 回退链</li>
+          <li>OKLCH 色彩 — 暖灰中性色，舒适耐看</li>
+          <li>简约导航 — 文字链接而非图标卡片</li>
+          <li>响应式布局 — 移动端自适应</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: var(--space-8);">
+      <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">
+        想在 AI 代码生成中应用 DesignTaste 设计规范？
+      </p>
+      <a class="cta" href="https://github.com/gitstq/DesignTaste-CLI">
+        📦 安装 DesignTaste Skills
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>DesignTaste-CLI v1.0.0 — MIT License — 让AI Agent写出有品味的前端界面</p>
+    </div>
+  </div>
+</body>
+</html>

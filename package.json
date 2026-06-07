@@ -1,0 +1,41 @@
+{
+  "name": "designtaste-cli",
+  "version": "1.0.0",
+  "description": "🧠 轻量级AI Agent界面设计品味增强工具集 — 专为中国AI生态优化的多LLM设计技能包 | Lightweight AI Agent Design Taste Enhancement Toolkit — Multi-LLM Design Skills Optimized for Chinese AI Ecosystem",
+  "type": "module",
+  "main": "cli/index.js",
+  "bin": {
+    "designtaste": "cli/index.js",
+    "dt": "cli/index.js"
+  },
+  "keywords": [
+    "design-taste",
+    "ai-agent",
+    "skill",
+    "glm-5.1",
+    "deepseek",
+    "qwen",
+    "chinese-ui",
+    "anti-slop",
+    "cursor",
+    "claude-code",
+    "codex",
+    "trae"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "fs-extra": "^11.2.0"
+  },
+  "files": [
+    "cli/",
+    "skills/",
+    "examples/",
+    "LICENSE",
+    "README.md"
+  ]
+}
